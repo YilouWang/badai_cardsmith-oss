@@ -1,0 +1,306 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Badai Slide Config",
+  "type": "object",
+  "required": ["slides"],
+  "properties": {
+    "theme": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "object" }
+      ]
+    },
+    "badge": { "type": "string" },
+    "watermark": { "type": "string" },
+    "series": { "type": "string" },
+    "chromePath": { "type": "string" },
+    "headless": { "type": "boolean" },
+    "dumpio": { "type": "boolean" },
+    "waitUntil": { "type": "string" },
+    "renderTimeout": { "type": "number" },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/slide" }
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "slide": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "cover.hero",
+            "cover.image",
+            "cover.glow",
+            "cover.card",
+            "cover.minimal",
+            "cover.editorial",
+            "quote.card",
+            "text.hero",
+            "divider.section",
+            "text.block",
+            "text.zebra",
+            "text.strip",
+            "text.focus",
+            "text.highlight",
+            "text.formula",
+            "text.levels",
+            "text.step",
+            "text.tips",
+            "text.callout",
+            "text.quote",
+            "text.banner",
+            "text.body_card",
+            "text.insight",
+            "text.showcase",
+            "text.split",
+            "text.hero_caption",
+            "text.framework",
+            "list.standard",
+            "list.cards",
+            "list.checklist",
+            "list.dark",
+            "list.steps",
+            "list.risk",
+            "list.contrast",
+            "list.tags",
+            "list.action",
+            "list.category",
+            "list.numbered",
+            "list.definition",
+            "list.sections",
+            "list.ordered",
+            "list.tips",
+            "list.callouts",
+            "list.blocks",
+            "list.soft",
+            "list.grid",
+            "list.myth_fact",
+            "compare.split",
+            "compare.soft",
+            "compare.stack",
+            "compare.dual",
+            "compare.pros_cons",
+            "compare.matrix",
+            "timeline.vertical",
+            "timeline.story",
+            "timeline.flow",
+            "timeline.diagram",
+            "timeline.dots",
+            "timeline.swimlane",
+            "kpi.stat",
+            "kpi.grid",
+            "kpi.funnel",
+            "ending.bubble",
+            "ending.dialogue",
+            "ending.objection",
+            "ending.cta"
+          ]
+        },
+        "pageNum": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "text": { "type": "string" },
+        "items": { "type": "array" },
+        "blocks": { "type": "array" },
+        "tags": { "type": "array" },
+        "images": { "type": "array" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "enum": ["cover.hero", "cover.glow", "cover.card", "cover.minimal", "cover.editorial", "text.hero", "divider.section", "text.step"] } } },
+          "then": { "required": ["title"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "cover.image" } } },
+          "then": { "required": ["title"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "quote.card" } } },
+          "then": { "required": ["quote"], "properties": { "quote": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.block" } } },
+          "then": {
+            "required": ["title"],
+            "anyOf": [
+              { "required": ["paragraphs"] },
+              { "required": ["blocks"] }
+            ],
+            "properties": {
+              "paragraphs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "blocks": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.zebra" } } },
+          "then": {
+            "required": ["title"],
+            "anyOf": [
+              { "required": ["lines"] },
+              { "required": ["paragraphs"] }
+            ],
+            "properties": {
+              "lines": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "paragraphs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.strip" } } },
+          "then": {
+            "required": ["title"],
+            "anyOf": [
+              { "required": ["strips"] },
+              { "required": ["paragraphs"] }
+            ],
+            "properties": {
+              "strips": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "paragraphs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["text.focus", "text.highlight", "text.callout", "text.quote"] } } },
+          "then": { "required": ["text"], "properties": { "text": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.formula" } } },
+          "then": {
+            "required": ["formula", "items"],
+            "properties": {
+              "formula": { "type": "string" },
+              "items": { "type": "array", "minItems": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.levels" } } },
+          "then": { "required": ["levels"], "properties": { "levels": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.tips" } } },
+          "then": { "required": ["blocks"], "properties": { "blocks": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.banner" } } },
+          "then": { "required": ["bullets"], "properties": { "bullets": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.body_card" } } },
+          "then": { "required": ["items"], "properties": { "items": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.insight" } } },
+          "then": { "required": ["quote"], "properties": { "quote": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["list.standard", "list.cards", "list.checklist", "list.dark", "list.steps", "list.action", "list.category", "list.numbered", "list.definition", "list.ordered", "list.tips", "list.callouts", "list.soft"] } } },
+          "then": { "anyOf": [{ "required": ["items"], "properties": { "items": { "type": "array", "minItems": 1 } } }, { "required": ["blocks"], "properties": { "blocks": { "type": "array", "minItems": 1 } } }] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "list.risk" } } },
+          "then": { "required": ["rows"], "properties": { "rows": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "list.contrast" } } },
+          "then": { "required": ["topText", "bottomText"], "properties": { "topText": { "type": "string" }, "bottomText": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "list.tags" } } },
+          "then": { "required": ["tags"], "properties": { "tags": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "list.sections" } } },
+          "then": { "required": ["sections"], "properties": { "sections": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "list.blocks" } } },
+          "then": { "required": ["blocks"], "properties": { "blocks": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "compare.split" } } },
+          "then": { "required": ["left", "right"], "properties": { "left": { "type": "array", "minItems": 1 }, "right": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "compare.dual" } } },
+          "then": { "required": ["left", "right"], "properties": { "left": { "type": "array", "minItems": 1 }, "right": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "compare.stack" } } },
+          "then": { "required": ["left", "right"], "properties": { "left": { "type": "array", "minItems": 1 }, "right": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "compare.soft" } } },
+          "then": { "required": ["topText", "bottomText"], "properties": { "topText": { "type": "string" }, "bottomText": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "compare.pros_cons" } } },
+          "then": { "required": ["pros", "cons"], "properties": { "pros": { "type": "array", "minItems": 1 }, "cons": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["timeline.vertical", "timeline.story", "timeline.dots"] } } },
+          "then": { "required": ["items"], "properties": { "items": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "timeline.flow" } } },
+          "then": { "required": ["steps"], "properties": { "steps": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "timeline.diagram" } } },
+          "then": { "required": ["nodes"], "properties": { "nodes": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "kpi.stat" } } },
+          "then": { "required": ["number", "label"], "properties": { "number": { "type": "string" }, "label": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "kpi.grid" } } },
+          "then": { "required": ["items"], "properties": { "items": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ending.bubble" } } },
+          "then": { "required": ["question", "answer"], "properties": { "question": { "type": "string" }, "answer": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ending.dialogue" } } },
+          "then": { "required": ["blocks"], "properties": { "blocks": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text.framework" } } },
+          "then": { "required": ["blocks"], "properties": { "blocks": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "list.myth_fact" } } },
+          "then": { "required": ["pairs"], "properties": { "pairs": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "compare.matrix" } } },
+          "then": { "required": ["cells"], "properties": { "cells": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "timeline.swimlane" } } },
+          "then": { "required": ["lanes"], "properties": { "lanes": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "kpi.funnel" } } },
+          "then": { "required": ["stages"], "properties": { "stages": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ending.objection" } } },
+          "then": { "required": ["items"], "properties": { "items": { "type": "array", "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ending.cta" } } },
+          "then": { "required": ["summary"], "properties": { "summary": { "type": "string" } } }
+        }
+      ],
+      "additionalProperties": true
+    }
+  }
+}

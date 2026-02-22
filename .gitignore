@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Output
+output/
+configs/output/
+quality_report.json
+quality_score.json
+quality_score.md
+feedback.json
+registry_cache.json
+
+# User content (private — not open-sourced)
+rednotes/
+
+# Feedback data (local learning data, not committed)
+feedback/
+
+# Temporary/screenshots
+screenshots/
+
+# Logs & checkpoints
+logs/
+*.sqlite
+
+# System
+.DS_Store
+Thumbs.db
+*.log
+
+# Secrets
+.env
+*.key
+secrets/
+
+# IDE / Tools
+.codex/
+.claude/

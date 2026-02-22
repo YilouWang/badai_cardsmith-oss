@@ -1,0 +1,31 @@
+{
+  "theme": "productivity",
+  "badge": "⚡ 效率工具",
+  "watermark": "⚡ 效率派",
+  "series": "⚡ 效率派观察",
+  "slides": [
+    {
+      "type": "cover.hero",
+      "pageNum": "1/3",
+      "title": "效率翻倍的秘密",
+      "subtitle": "三个方法立刻上手"
+    },
+    {
+      "type": "text.block",
+      "pageNum": "2/3",
+      "title": "核心方法",
+      "paragraphs": [
+        "方法 1：减少切换成本",
+        "方法 2：批量处理同类任务",
+        "方法 3：自动化重复流程"
+      ]
+    },
+    {
+      "type": "ending.cta",
+      "pageNum": "3/3",
+      "title": "一句话总结",
+      "summary": "效率不是做更多，而是做更少",
+      "cta": "关注效率派，下篇见"
+    }
+  ]
+}

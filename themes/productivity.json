@@ -1,0 +1,12 @@
+{
+  "name": "十倍生产力",
+  "badge": "⚡ 十倍生产力",
+  "watermark": "🐙 八带",
+  "series": "🐙 八带效率指南",
+  "bg": "radial-gradient(ellipse at 76% 86%, #E8FAEF 0%, transparent 60%), radial-gradient(ellipse at 36% 47%, #E7F7FD 0%, transparent 55%), radial-gradient(ellipse at 7% 6%, #ECEBFD 0%, transparent 50%), radial-gradient(ellipse at 42% 52%, #DCE5FB 0%, transparent 45%), radial-gradient(ellipse at 27% 64%, #E3FBF3 0%, transparent 40%), radial-gradient(ellipse at 32% 58%, #F2EAD4 0%, transparent 35%), #FFFFFF",
+  "text": "#1b1b1b",
+  "textMuted": "rgba(0,0,0,0.55)",
+  "accent": "#1f7a8c",
+  "accentStrong": "#e63946",
+  "cardBg": "rgba(255,255,255,0.75)"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "badai-cardsmith",
+  "version": "1.0.0",
+  "description": "AI-powered carousel generator with quality loop",
+  "main": "lib/render.js",
+  "scripts": {
+    "render": "node lib/render.js",
+    "badai": "node bin/badai.js",
+    "test": "node templates/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "commander": "^11.0.0",
+    "puppeteer": "^24.37.2"
+  },
+  "bin": {
+    "badai": "bin/badai.js"
+  }
+}

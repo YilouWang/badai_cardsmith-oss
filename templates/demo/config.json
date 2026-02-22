@@ -1,0 +1,92 @@
+{
+  "theme": "productivity",
+  "badge": "⚡ 效率工具",
+  "watermark": "⚡ 效率派",
+  "series": "⚡ 效率派观察",
+  "slides": [
+    {
+      "type": "cover.hero",
+      "pageNum": "1/9",
+      "title": "AI 效率革命",
+      "subtitle": "从工具到工作流的全面升级"
+    },
+    {
+      "type": "text.block",
+      "pageNum": "2/9",
+      "title": "为什么效率很重要",
+      "paragraphs": [
+        "在信息过载的时代，高效处理信息和任务的能力已经成为核心竞争力。",
+        "效率不是速度，而是用最少的资源达成最优的结果。真正的高效是系统化思维的产物。",
+        "掌握 AI 工具只是第一步，建立正确的工作流才是持久提升的关键。"
+      ]
+    },
+    {
+      "type": "list.standard",
+      "pageNum": "3/9",
+      "title": "AI 辅助工作五大场景",
+      "items": [
+        { "icon": "📝", "text": "写作和内容创作" },
+        { "icon": "💻", "text": "编程和代码审查" },
+        { "icon": "📊", "text": "数据分析和可视化" },
+        { "icon": "🎨", "text": "设计和视觉创作" },
+        { "icon": "📋", "text": "项目管理和流程优化" }
+      ]
+    },
+    {
+      "type": "list.steps",
+      "pageNum": "4/9",
+      "title": "三步建立 AI 工作流",
+      "items": [
+        { "label": "Step 1 · 识别", "text": "梳理每日重复性任务，找到 AI 可接管的环节" },
+        { "label": "Step 2 · 构建", "text": "用 AI 工具搭建自动化流程，测试并调优" },
+        { "label": "Step 3 · 迭代", "text": "每周复盘流程效果，持续优化提示词和参数" }
+      ]
+    },
+    {
+      "type": "compare.split",
+      "pageNum": "5/9",
+      "title": "传统 vs AI 驱动",
+      "leftTitle": "传统方式",
+      "rightTitle": "AI 驱动",
+      "left": ["手动搜集资料", "逐字撰写文档", "人工排版设计"],
+      "right": ["AI 自动检索", "AI 生成初稿", "一键生成设计"]
+    },
+    {
+      "type": "timeline.flow",
+      "pageNum": "6/9",
+      "title": "内容创作流程",
+      "steps": [
+        "确定选题和目标受众",
+        "AI 生成大纲和结构",
+        "逐段扩写和优化",
+        "视觉设计和排版",
+        "质量审核和发布"
+      ]
+    },
+    {
+      "type": "kpi.stat",
+      "pageNum": "7/9",
+      "number": "3.2×",
+      "label": "效率提升倍数",
+      "desc": "使用 AI 工作流后的平均生产力提升"
+    },
+    {
+      "type": "text.insight",
+      "pageNum": "8/9",
+      "title": "深度洞察",
+      "quote": "AI 不会取代人类，但会用 AI 的人会取代不用 AI 的人。",
+      "bullets": [
+        "关键不在于 AI 有多强，而在于你能否驾驭它",
+        "效率差距正在从线性变为指数级",
+        "最大的风险不是被 AI 取代，而是停止学习"
+      ]
+    },
+    {
+      "type": "ending.cta",
+      "pageNum": "9/9",
+      "title": "开始你的 AI 效率之旅",
+      "summary": "AI 时代已经到来。与其担忧被取代，不如主动拥抱变化。",
+      "cta": "立即开始 →"
+    }
+  ]
+}

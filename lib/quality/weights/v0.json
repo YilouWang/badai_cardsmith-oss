@@ -1,0 +1,25 @@
+{
+  "version": "v0",
+  "rules": {
+    "overflow":       { "base": 25, "per_item": 5, "cap": 45 },
+    "safeArea":       { "per_item": 5, "cap": 15 },
+    "overlap":        { "per_item": 15, "cap": 30 },
+    "layout_group_cap": 50,
+    "minFont_floor":  { "penalty": 25 },
+    "minFont_low":    { "penalty": 12 },
+    "smallText":      { "per_item": 2, "cap": 20 },
+    "noAccent":       { "penalty": 6 },
+    "accentOveruse":  { "base": 2, "cap": 12 },
+    "titleBodyClose": { "penalty": 10 },
+    "titleBodyFar":   { "penalty": 5 },
+    "orphan":         { "per_item": 8, "cap": 15 },
+    "blank":          { "penalty": 10 },
+    "templateMonotony": { "per_item": 4, "cap": 15 },
+    "consecutiveDupe":  { "per_item": 5, "cap": 15 }
+  },
+  "constraints": {
+    "absolute": ["minFont_floor", "safeArea"],
+    "tiered": ["overflow", "overlap"],
+    "soft": ["templateMonotony", "consecutiveDupe"]
+  }
+}
